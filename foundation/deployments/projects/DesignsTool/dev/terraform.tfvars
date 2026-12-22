@@ -15,7 +15,7 @@ location_short_name    = "cin"
 app_service = {
   app_name          = "rims-designstool-dev-api"
   service_plan_name = "rims-designstool-dev-plan"
-  sku_name          = "B2"
+  sku_name          = "B1"
   node_version      = "20-lts"
   always_on         = true
   https_only        = true
@@ -48,9 +48,9 @@ postgres = {
   storage_mb                    = 32768
   postgres_version              = "16"
   zone                          = "1"
-  allow_azure_services          = false
+  allow_azure_services          = true
   client_ip                     = ""
-  public_network_access_enabled = false
+  public_network_access_enabled = true
 }
 
 # Azure Storage account for inspection images and generated PDFs.
@@ -78,31 +78,4 @@ container_registry = {
 container_image = {
   image_name = "designstool-dev-api"
   image_tag  = "latest"
-}
-
-# ----- Networking (Phase 1) -----
-# Dev spoke 10.10.0.0/24 — must not overlap the hub (10.0.0.0/24) or qa spoke.
-spoke_address_space = ["10.10.0.0/24"]
-
-spoke_subnets = {
-  snet-appsvc = {
-    cidr       = "10.10.0.0/27"
-    delegation = { service_name = "Microsoft.Web/serverFarms" }
-  }
-  snet-pe-appservice = {
-    cidr                                      = "10.10.0.32/28"
-    private_endpoint_network_policies_enabled = false
-  }
-  snet-postgres = {
-    cidr                                      = "10.10.0.48/28"
-    private_endpoint_network_policies_enabled = false
-  }
-  snet-pe-keyvault = {
-    cidr                                      = "10.10.0.64/28"
-    private_endpoint_network_policies_enabled = false
-  }
-  snet-pe-storage = {
-    cidr                                      = "10.10.0.80/28"
-    private_endpoint_network_policies_enabled = false
-  }
 }

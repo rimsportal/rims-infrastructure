@@ -56,8 +56,11 @@ module "app_service" {
   tags                = local.tags
 
   # Non-secrets configuration comes in as a single object from terraform.tfvars.
-  app_service                   = var.app_service
-  public_network_access_enabled = false
+  app_service = var.app_service
+  # DEV intentionally follows the public-endpoint architecture used by QA.
+  # Keep public access enabled so GitHub-hosted deployment runners and the
+  # public application endpoint can reach the service without Private Link.
+  public_network_access_enabled = true
 
   # DEV runs a container image from ACR. registry_url is taken from the registry
   # module output rather than terraform.tfvars.
@@ -66,10 +69,6 @@ module "app_service" {
     image_tag    = var.container_image.image_tag
     registry_url = "https://${module.container_registry.login_server}"
   }
-
-  # Regional VNet integration: outbound traffic routes into the dev spoke so the
-  # app can reach the Key Vault / Storage private endpoints. Inbound stays public.
-  integration_subnet_id = module.spoke.subnet_ids["snet-appsvc"]
 
   # Secret settings: DB credentials and connection string use Key Vault references
   # (@Microsoft.KeyVault(SecretUri=...)), resolved transparently at runtime by App Service
