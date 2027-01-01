@@ -33,7 +33,9 @@ app_service = {
     "JWT_ISSUER"                     = "rims-auth"
     "AZURE_IMAGES_CONTAINER"         = "inspection-images"
     "AZURE_PDFS_CONTAINER"           = "generated-pdfs"
-    "CORS_ALLOWED_ORIGINS"           = "https://rims-designstool-dev-api.azurewebsites.net"
+    # Voice expense entry stays off until this is "true".
+    "VOICE_EXPENSE_ENABLED" = "false"
+    "CORS_ALLOWED_ORIGINS"  = "https://rims-designstool-dev-api.azurewebsites.net"
   }
 }
 
@@ -78,4 +80,18 @@ container_registry = {
 container_image = {
   image_name = "designstool-dev-api"
   image_tag  = "latest"
+}
+
+# ----- Voice expense entry -----
+# Speech stays in Central India. The model is in South India because the
+# subscription has no pay-per-use chat model quota in Central India.
+voice_ai = {
+  speech_account_name = "rims-designstool-dev-speech"
+  speech_location     = "centralindia"
+  model_account_name  = "rims-designstool-dev-ai"
+  model_location      = "southindia"
+  deployment_name     = "gpt-5.4-mini"
+  model_name          = "gpt-5.4-mini"
+  model_version       = "2026-03-17"
+  capacity            = 50
 }

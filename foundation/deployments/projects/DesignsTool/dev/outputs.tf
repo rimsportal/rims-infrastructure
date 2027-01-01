@@ -57,3 +57,15 @@ output "key_vault_uri" {
   description = "URI of the deployed Key Vault."
   value       = module.key_vault.vault_uri
 }
+
+# ----- Voice expense entry -----
+
+output "speech_account_name" {
+  description = "Name of the Speech resource."
+  value       = module.voice_ai.speech_account_name
+}
+
+output "ai_model_account_name" {
+  description = "Name of the Azure OpenAI resource that hosts the model."
+  value       = module.voice_ai.model_account_name
+}

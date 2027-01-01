@@ -120,3 +120,18 @@ variable "container_image" {
     image_tag  = optional(string, "latest")
   })
 }
+
+# Azure AI resources for Field Boy voice expense entry, from terraform.tfvars.
+variable "voice_ai" {
+  description = "Speech and chat model configuration for voice expense entry."
+  type = object({
+    speech_account_name = string
+    speech_location     = string
+    model_account_name  = string
+    model_location      = string
+    deployment_name     = string
+    model_name          = string
+    model_version       = string
+    capacity            = number
+  })
+}
