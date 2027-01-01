@@ -49,6 +49,13 @@ data "azurerm_key_vault_secret" "db_password" {
   key_vault_id = module.key_vault.key_vault_id
 }
 
+module "voice_ai" {
+  source              = "../../../modules/voice-ai"
+  resource_group_name = module.resource_group.resource_group_name
+  tags                = local.tags
+  voice_ai            = var.voice_ai
+}
+
 module "app_service" {
   source              = "git::https://github.com/rimsportal/rims-infra-core-modules.git//app-service?ref=v0.5.0"
   location            = var.location
@@ -75,6 +82,7 @@ module "app_service" {
   # via its System-Assigned Managed Identity.
   extra_app_settings = merge(
     var.secret_app_settings,
+    module.voice_ai.app_settings,
     {
       DB_NAME                         = "@Microsoft.KeyVault(SecretUri=https://${local.key_vault_name}.vault.azure.net/secrets/db-name)"
       DB_PASSWORD                     = "@Microsoft.KeyVault(SecretUri=https://${local.key_vault_name}.vault.azure.net/secrets/db-password)"
